@@ -216,6 +216,45 @@ button:focus-visible, input:focus-visible {
 .screen-title { display: none; }
 .room { position: relative; }
 .room canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.letter-envelope {
+  position: absolute;
+  left: 50%;
+  top: 69%;
+  z-index: 1;
+  width: 48px;
+  height: 44px;
+  padding: 6px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 2px 0 #435442);
+}
+.letter-envelope-art {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 27px;
+  border: 3px solid #773b69;
+  background: #ffd0e8;
+  box-shadow: inset 0 2px #fff5fa;
+}
+.letter-envelope-art::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto;
+  height: 13px;
+  background: #fff0f8;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.letter-envelope-art span {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: #bd568d;
+  font: bold 12px/1 var(--pixel);
+}
+.letter-envelope:active { transform: translate(-50%, -47%); }
+.letter-envelope:focus-visible { outline-offset: -2px; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 2px 8px 8px; }
 .stat { min-width: 0; display: grid; justify-items: center; gap: 2px; font-weight: 750; font-size: clamp(.53rem, 2.04vw, .69rem); }
 .stat canvas { width: clamp(16px, 5vw, 21px); height: auto; image-rendering: pixelated; }
@@ -427,6 +466,30 @@ dialog button { padding: 5px 9px; }
 #confirmReset { color: #4c2251; background: #ffcae5; border-color: #a44a90; }
 #confirmReset:hover { background: #ffb6dd; }
 #resetError { color: #8f2252; }
+.letter-dialog {
+  width: min(92vw, 430px);
+  padding: 14px;
+  border-color: #ad659b;
+  background: #ffe8f3;
+}
+.letter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.letter-heading h2 { font-size: 1rem; }
+.letter-heading button { width: 44px; height: 44px; flex: none; font-size: 1.55rem; line-height: 1; }
+.letter-paper {
+  max-height: min(56svh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 12px 12px 18px;
+  border: 2px dashed #dc8bbb;
+  border-radius: 8px;
+  background: #fff8fc;
+  box-shadow: inset 0 2px 5px #b9599026;
+}
+.letter-paper:focus-visible { outline: 3px solid #8b4d88; outline-offset: 2px; }
+.letter-paper ol { margin: 0; padding-left: 2.7em; font: 700 .9rem/1.8 var(--pixel); }
+.letter-paper li { padding-left: .25em; }
+.letter-paper li::marker { color: #915b8c; }
 
 @media (max-width: 735px) {
   body {

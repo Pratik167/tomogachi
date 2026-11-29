@@ -37,7 +37,12 @@
             <h1 class="screen-title" id="screenTitle" hidden></h1>
             <p class="mood" id="mood">Ready to adopt</p>
           </div>
-          <div class="room"><canvas id="scene" width="116" height="78" role="img" aria-label="Pixel cat on a green LCD screen"></canvas></div>
+          <div class="room">
+            <canvas id="scene" width="116" height="78" role="img" aria-label="Pixel cat on a green LCD screen"></canvas>
+            <button id="openLetter" class="letter-envelope" type="button" aria-label="Open letter for Prashamsha" aria-haspopup="dialog" hidden>
+              <span class="letter-envelope-art" aria-hidden="true"><span>♥</span></span>
+            </button>
+          </div>
           <div class="stats" id="stats" aria-label="Cat stats"></div>
           <p class="caption" id="reaction" role="status">Someone’s been waiting for you.</p>
           <div id="inlineControls"></div>
@@ -88,6 +93,15 @@
     <button type="submit" autofocus>Keep playing</button>
     <button id="confirmReset" type="button">Start over</button>
   </form>
+</dialog>
+<dialog id="letterDialog" class="letter-dialog" aria-labelledby="letterTitle">
+  <div class="letter-heading">
+    <h2 id="letterTitle">A note for you 💌</h2>
+    <button id="closeLetter" type="button" aria-label="Close letter">×</button>
+  </div>
+  <div class="letter-paper" tabindex="0" aria-label="Scrollable letter">
+    <ol id="letterLines"></ol>
+  </div>
 </dialog>
 <script src="pixels.js"></script>
 <script src="sound.js"></script>
@@ -206,6 +220,7 @@ function showGame(returning){
  byId('game').hidden = false;
  byId('panelKeys').hidden = false;
  byId('newGame').hidden = false;
+ byId('openLetter').hidden = false;
  document.querySelectorAll('[data-category]').forEach(button => { button.disabled = false; });
  byId('title').textContent = state.name + '’s room';
  byId('subtitle').textContent = returning ? 'Welcome back! Your cat is happy to see you.' : 'Your cat is home. Try feeding, playing, or grooming.';
@@ -234,6 +249,7 @@ function startOver(){
  byId('game').hidden = true;
  byId('panelKeys').hidden = true;
  byId('newGame').hidden = true;
+ byId('openLetter').hidden = true;
  byId('choices').replaceChildren();
  for (const button of document.querySelectorAll('[data-category]')){
   button.disabled = true;
@@ -340,6 +356,20 @@ byId('newGame').addEventListener('click',() => {
  byId('resetDialog').showModal();
 });
 byId('confirmReset').addEventListener('click',startOver);
+const letterLines = byId('letterLines');
+const letterItems = document.createDocumentFragment();
+for (let number = 1; number <= 100; number++) {
+ const line = document.createElement('li');
+ line.textContent = 'Prashamsha';
+ letterItems.append(line);
+}
+letterLines.append(letterItems);
+byId('openLetter').addEventListener('click',() => {
+ AchooSound.play('tap');
+ byId('letterDialog').showModal();
+ byId('letterDialog').querySelector('.letter-paper').scrollTop = 0;
+});
+byId('closeLetter').addEventListener('click',() => byId('letterDialog').close());
 // Save whole elapsed intervals so needs continue changing while the app is closed.
 setInterval(() => { if (!document.hidden) updateNeeds(); },30000);
 document.addEventListener('visibilitychange',() => { if (!document.hidden) updateNeeds(); });

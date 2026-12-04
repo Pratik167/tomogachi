@@ -271,7 +271,8 @@ const AchooPixels = (() => {
     }
     pixel(43,48,29,4,cranberry);
     pixel(47,48,4,4,cream); pixel(59,48,4,4,cream);
-    pixel(65,51,5,9,pink); pixel(65,55,5,2,cream);
+    pixel(71,49,6,13,pink); pixel(71,53,6,2,cream);
+    pixel(72,58,4,2,cream);
   }
 
   function animate(canvas, readPet) {

@@ -15,18 +15,18 @@ const AchooSound = (() => {
     if (typeof saved?.effects === 'boolean') preferences.effects = saved.effects;
   } catch {}
 
-  // An original eight-bar loop. Each pair is a MIDI note and duration in beats.
+  // An original eight-bar winter tune with soft chimes and sleigh-bell accents.
   const melody = [
-    [[72,.5],[76,.5],[79,.75],[76,.25],[74,.5],[72,1],[null,.5]],
-    [[74,.5],[77,.5],[81,1],[79,.5],[77,.5],[76,.75],[null,.25]],
-    [[72,.5],[76,.5],[79,.5],[84,.75],[83,.25],[79,1],[null,.5]],
-    [[81,.5],[79,.5],[77,1],[74,.5],[76,.5],[74,.75],[null,.25]],
-    [[76,.5],[79,.5],[84,1],[81,.5],[79,.75],[76,.5],[null,.25]],
-    [[77,.5],[81,.5],[86,.75],[84,.25],[81,.5],[79,1],[null,.5]],
-    [[84,.5],[83,.5],[81,.5],[79,.5],[76,.75],[74,.75],[null,.5]],
-    [[77,.5],[76,.5],[74,1],[72,1.5],[null,.5]]
+    [[79,.5],[79,.5],[81,.5],[79,.5],[76,1],[74,1]],
+    [[76,.5],[79,.5],[81,1],[79,.5],[76,.5],[74,1]],
+    [[72,.5],[74,.5],[76,.5],[79,.5],[81,1],[79,1]],
+    [[77,.5],[76,.5],[74,1],[76,1],[null,1]],
+    [[79,.5],[81,.5],[84,.5],[81,.5],[79,1],[76,1]],
+    [[77,.5],[79,.5],[81,1],[79,.5],[76,.5],[74,1]],
+    [[76,.5],[77,.5],[79,.5],[76,.5],[74,1],[72,1]],
+    [[74,.5],[76,.5],[74,1],[72,1.5],[null,.5]]
   ];
-  const chords = [[48,55],[53,60],[48,55],[55,62],[57,64],[53,60],[55,62],[48,55]];
+  const chords = [[48,55],[55,62],[53,60],[55,62],[57,64],[53,60],[55,62],[48,55]];
   const effects = {
     tap: [[76,0,.06]],
     adopt: [[72,0,.12],[76,.09,.13],[79,.18,.15],[84,.28,.25]],
@@ -34,16 +34,19 @@ const AchooSound = (() => {
     Play: [[72,0,.09],[79,.08,.11],[74,.18,.09],[84,.26,.18]],
     Care: [[69,0,.12],[76,.12,.14],[81,.24,.19]]
   };
-  const beat = 60 / 105;
+  const beat = 60 / 112;
   const events = [];
   melody.forEach((bar, index) => {
     let position = index * 4;
     for (const [note, length] of bar) {
-      if (note !== null) events.push({note, position, length, volume:.036, type:'square'});
+      if (note !== null) events.push({note, position, length, volume:.054, type:'sine'});
       position += length;
     }
     for (let step = 0; step < 4; step++) {
-      events.push({note:chords[index][step % 2], position:index * 4 + step, length:.76, volume:.036, type:'triangle'});
+      events.push({note:chords[index][step % 2], position:index * 4 + step, length:.72, volume:.025, type:'triangle'});
+    }
+    for (let step = 0; step < 8; step++) {
+      events.push({note:step % 2 ? 100 : 96, position:index * 4 + step * .5, length:.11, volume:.009, type:'sine'});
     }
   });
   events.sort((left,right) => left.position - right.position);

@@ -255,6 +255,25 @@ const AchooPixels = (() => {
     block(53,45,3,1); block(57,45,3,1);
   }
 
+  function drawHolidayScarf(ctx, pose, offset) {
+    const pixel = (x, y, w, h, color) => rect(ctx, x, y + offset, w, h, color);
+    const cranberry = '#a94970';
+    const pink = '#f4a8cb';
+    const cream = '#fff2dd';
+    if (pose === 'napping') {
+      pixel(47,52,10,3,cranberry); pixel(49,52,3,3,cream);
+      return;
+    }
+    if (pose === 'playing') {
+      pixel(34,48,24,3,cranberry); pixel(37,48,3,3,cream);
+      pixel(50,50,5,8,pink); pixel(50,54,5,2,cream);
+      return;
+    }
+    pixel(43,48,29,4,cranberry);
+    pixel(47,48,4,4,cream); pixel(59,48,4,4,cream);
+    pixel(65,51,5,9,pink); pixel(65,55,5,2,cream);
+  }
+
   function animate(canvas, readPet) {
     const ctx = canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -266,12 +285,20 @@ const AchooPixels = (() => {
     for (let y = 2; y < 70; y += 3) {
       for (let x = 2; x < 115; x += 3) pixel(x,y,1,1,'#bac99a');
     }
-    // Low contrast room details keep the cat silhouette readable.
+    // The little tree and present sit behind the cat without covering controls.
     pixel(9,16,16,15,'#a8b789'); pixel(11,18,12,11,'#c6d6a4');
     pixel(16,18,2,11,'#a8b789'); pixel(10,23,14,1,'#a8b789');
     pixel(7,30,20,2,'#a8b789');
-    pixel(97,54,9,9,'#a7b58a'); pixel(100,47,2,7,'#a7b58a');
-    pixel(95,48,5,3,'#a7b58a'); pixel(102,45,5,4,'#a7b58a');
+    pixel(19,58,4,6,'#79654d');
+    pixel(17,37,8,4,'#54785a'); pixel(14,42,14,6,'#54785a');
+    pixel(11,48,20,7,'#456d56'); pixel(8,55,26,6,'#375e4c');
+    pixel(7,61,28,3,'#2d5748');
+    pixel(19,34,3,3,'#fff0aa'); pixel(18,35,5,1,'#fff0aa');
+    pixel(18,44,2,2,'#f1a6c5'); pixel(25,49,2,2,'#fff0aa');
+    pixel(13,54,2,2,'#f1a6c5'); pixel(22,57,2,2,'#fff0aa');
+    pixel(91,55,14,9,'#829d7a'); pixel(93,53,10,11,'#ffebd7');
+    pixel(96,53,3,11,'#af5478'); pixel(93,57,10,2,'#af5478');
+    pixel(94,51,4,2,'#af5478'); pixel(99,51,4,2,'#af5478');
     pixel(0,64,116,2,'#738464');
     for (const x of [10,23,37,88,102]) pixel(x,69,5,1,'#9baa80');
 
@@ -285,6 +312,7 @@ const AchooPixels = (() => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(background, 0, 0);
       drawCat(ctx, coat, blink, active, offset, pose);
+      drawHolidayScarf(ctx, pose, pose === 'napping' ? 0 : offset);
       if (active) {
         const rise = reduced.matches ? 0 : Math.floor((1250 - (effectUntil - now)) / 130);
         stamp(ctx, glyphs[effect === '♥' ? 'heart' : 'sparkle'], 78, 23 - rise, ink);

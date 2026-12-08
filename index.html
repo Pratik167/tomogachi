@@ -63,6 +63,7 @@
             <canvas id="scene" width="116" height="78" role="img" aria-label="Pixel cat on a green LCD screen"></canvas>
             <button id="openLetter" class="letter-envelope" type="button" aria-label="Open letter for Prashamsha" aria-haspopup="dialog" hidden>
               <span class="letter-envelope-art" aria-hidden="true"><span>♥</span></span>
+              <span id="letterBadge" class="letter-badge" aria-hidden="true">1</span>
             </button>
           </div>
           <div class="stats" id="stats" aria-label="Cat stats"></div>
@@ -382,8 +383,19 @@ byId('newGame').addEventListener('click',() => {
  byId('resetDialog').showModal();
 });
 byId('confirmReset').addEventListener('click',startOver);
+const letterReadKey = 'achoo-letter-read-v1';
+let letterRead = false;
+try { letterRead = localStorage.getItem(letterReadKey) === 'true'; } catch {}
+function renderLetterBadge(){
+ byId('letterBadge').hidden = letterRead;
+ byId('openLetter').setAttribute('aria-label',letterRead ? 'Open letter for Prashamsha' : 'Open unread letter for Prashamsha');
+}
+renderLetterBadge();
 byId('openLetter').addEventListener('click',() => {
  AchooSound.play('tap');
+ letterRead = true;
+ try { localStorage.setItem(letterReadKey,'true'); } catch {}
+ renderLetterBadge();
  byId('letterDialog').showModal();
  byId('letterDialog').querySelector('.letter-paper').scrollTop = 0;
 });

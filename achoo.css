@@ -352,6 +352,21 @@ button:focus-visible, input:focus-visible {
   color: #bd568d;
   font: bold 12px/1 var(--pixel);
 }
+.letter-badge {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #fff7fb;
+  border-radius: 50%;
+  color: #fff;
+  background: #c52852;
+  box-shadow: 0 1px 3px #25354e99;
+  font: 700 10px/1 system-ui, sans-serif;
+}
 .letter-envelope:active { transform: translate(-50%, -47%); }
 .letter-envelope:focus-visible { outline-offset: -2px; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 2px 8px 8px; }

@@ -574,16 +574,6 @@ dialog button { padding: 5px 9px; }
 .letter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .letter-heading h2 { font-size: 1rem; }
 .letter-heading button { width: 44px; height: 44px; flex: none; font-size: 1.55rem; line-height: 1; }
-.letter-message {
-  margin: 0 0 10px;
-  padding: 11px 8px;
-  color: #7c315c;
-  background: #fff8fc;
-  border: 2px dashed #dc8bbb;
-  border-radius: 8px;
-  text-align: center;
-  font: 700 clamp(.86rem, 3.5vw, 1.05rem)/1.3 var(--pixel);
-}
 .letter-paper {
   max-height: min(56svh, 420px);
   overflow-y: auto;
@@ -596,9 +586,9 @@ dialog button { padding: 5px 9px; }
   box-shadow: inset 0 2px 5px #b9599026;
 }
 .letter-paper:focus-visible { outline: 3px solid #8b4d88; outline-offset: 2px; }
-.letter-paper ol { margin: 0; padding-left: 2.7em; font: 700 .9rem/1.8 var(--pixel); }
-.letter-paper li { padding-left: .25em; }
-.letter-paper li::marker { color: #915b8c; }
+.letter-copy { color: #493d52; font: 500 1rem/1.7 system-ui, sans-serif; }
+.letter-copy p { margin: 0 0 1em; }
+.letter-copy p:last-child { margin-bottom: 0; }
 
 @media (max-width: 735px) {
   body {

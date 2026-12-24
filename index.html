@@ -65,6 +65,9 @@
               <span class="letter-envelope-art" aria-hidden="true"><span>♥</span></span>
               <span id="letterBadge" class="letter-badge" aria-hidden="true">1</span>
             </button>
+            <button id="openGift" class="christmas-gift" type="button" aria-label="Open Christmas gift" aria-haspopup="dialog" hidden>
+              <span id="giftBadge" class="letter-badge" aria-hidden="true">1</span>
+            </button>
           </div>
           <div class="stats" id="stats" aria-label="Cat stats"></div>
           <p class="caption" id="reaction" role="status">Someone’s been waiting for you.</p>
@@ -130,6 +133,31 @@
     </article>
   </div>
 </dialog>
+<dialog id="giftDialog" class="gift-dialog" aria-labelledby="giftTitle">
+  <div class="gift-heading">
+    <h2 id="giftTitle">Merry Christmas, Achoo! 🎄🎁</h2>
+    <button id="openChristmasNote" class="scroll-button" type="button" aria-label="Open your Christmas note">
+      <span class="scroll-icon" aria-hidden="true"></span>
+      <span>Open your note</span>
+    </button>
+  </div>
+  <div class="gift-surprise" aria-hidden="true"><span>♥</span><i></i></div>
+  <button id="closeGift" class="gift-close" type="button">Close</button>
+</dialog>
+<dialog id="christmasNoteDialog" class="christmas-note-dialog" aria-labelledby="christmasNoteTitle">
+  <div class="letter-heading">
+    <h2 id="christmasNoteTitle">A little note for you ✨</h2>
+    <button id="closeChristmasNote" type="button" aria-label="Close Christmas note">×</button>
+  </div>
+  <div class="christmas-note-paper" tabindex="0" aria-label="Scrollable Christmas note">
+    <p>Prashamsha, Merry Christmasss 💙🩷💙🩷,</p>
+    <p>bahaha made smthh fo uu, kausee u knoww u make even ordinaryy dayss feel warmerrr , i mean how can a day with u be ordinaryy ughhh hehe. well ummm, im ummm veryyy gratefulll for our callss, u know ur ummm littlee storiesss nd all the little moments we shareee, i hopee the worldd gets kinderr to uuu, i hope i am able to be withh u when u need me the mosttt , u deservee all the kindesss and love and careee thoughtfullnedd u give to everyone elseee.</p>
+    <p>hehee,</p>
+    <p>-Pratik suiiiiii 🎄🎄🧡🧡</p>
+  </div>
+  <button id="toggleChristmasSong" class="song-toggle" type="button">Pause song</button>
+</dialog>
+<audio id="christmasSong" src="audio/christmas-song.mp3" preload="none"></audio>
 <script src="pixels.js"></script>
 <script src="sound.js"></script>
 <script>
@@ -248,6 +276,7 @@ function showGame(returning){
  byId('panelKeys').hidden = false;
  byId('newGame').hidden = false;
  byId('openLetter').hidden = false;
+ byId('openGift').hidden = false;
  document.querySelectorAll('[data-category]').forEach(button => { button.disabled = false; });
  byId('title').textContent = state.name + '’s room';
  byId('subtitle').textContent = returning ? 'Welcome back! Your cat is happy to see you.' : 'Your cat is home. Try feeding, playing, or grooming.';
@@ -277,6 +306,7 @@ function startOver(){
  byId('panelKeys').hidden = true;
  byId('newGame').hidden = true;
  byId('openLetter').hidden = true;
+ byId('openGift').hidden = true;
  byId('choices').replaceChildren();
  for (const button of document.querySelectorAll('[data-category]')){
   button.disabled = true;
@@ -400,6 +430,53 @@ byId('openLetter').addEventListener('click',() => {
  byId('letterDialog').querySelector('.letter-paper').scrollTop = 0;
 });
 byId('closeLetter').addEventListener('click',() => byId('letterDialog').close());
+const giftOpenedKey = 'achoo-christmas-gift-opened-v1';
+let giftOpened = false;
+try { giftOpened = localStorage.getItem(giftOpenedKey) === 'true'; } catch {}
+function renderGiftBadge(){
+ byId('giftBadge').hidden = giftOpened;
+ byId('openGift').setAttribute('aria-label',giftOpened ? 'Open Christmas gift' : 'Open new Christmas gift');
+}
+renderGiftBadge();
+byId('openGift').addEventListener('click',() => {
+ AchooSound.play('tap');
+ giftOpened = true;
+ try { localStorage.setItem(giftOpenedKey,'true'); } catch {}
+ renderGiftBadge();
+ byId('giftDialog').showModal();
+});
+byId('closeGift').addEventListener('click',() => byId('giftDialog').close());
+const christmasSong = byId('christmasSong');
+function updateSongButton(){ byId('toggleChristmasSong').textContent = christmasSong.paused ? 'Play song' : 'Pause song'; }
+function playChristmasSong(){
+ AchooSound.pauseForGift();
+ christmasSong.play().then(updateSongButton).catch(() => {
+  AchooSound.resumeAfterGift();
+  updateSongButton();
+ });
+}
+byId('openChristmasNote').addEventListener('click',() => {
+ byId('giftDialog').close();
+ byId('christmasNoteDialog').showModal();
+ christmasSong.currentTime = 0;
+ playChristmasSong();
+});
+byId('toggleChristmasSong').addEventListener('click',() => {
+ if (christmasSong.paused) playChristmasSong();
+ else {
+  christmasSong.pause();
+  AchooSound.resumeAfterGift();
+  updateSongButton();
+ }
+});
+christmasSong.addEventListener('ended',() => { AchooSound.resumeAfterGift(); updateSongButton(); });
+byId('christmasNoteDialog').addEventListener('close',() => {
+ christmasSong.pause();
+ christmasSong.currentTime = 0;
+ AchooSound.resumeAfterGift();
+ updateSongButton();
+});
+byId('closeChristmasNote').addEventListener('click',() => byId('christmasNoteDialog').close());
 // Save whole elapsed intervals so needs continue changing while the app is closed.
 setInterval(() => { if (!document.hidden) updateNeeds(); },30000);
 document.addEventListener('visibilitychange',() => { if (!document.hidden) updateNeeds(); });

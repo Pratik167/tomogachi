@@ -3,7 +3,7 @@
 // Keep this namespace scoped to the game, including on a shared GitHub Pages origin.
 const scope = self.registration.scope;
 const cachePrefix = `achoo-pocket-cat:${scope}:`;
-const cacheName = `${cachePrefix}v10`;
+const cacheName = `${cachePrefix}v11`;
 const home = new URL('./', scope);
 const gamePage = new URL('index.html', scope);
 const files = [
@@ -13,6 +13,7 @@ const files = [
   'sound.js',
   'audio/meow.wav',
   'audio/purr.wav',
+  'audio/christmas-song.mp3',
   'app.webmanifest',
   'icons/achoo-180.png',
   'icons/achoo-192.png',

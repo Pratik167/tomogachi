@@ -52,6 +52,7 @@ const AchooSound = (() => {
   events.sort((left,right) => left.position - right.position);
 
   let context, musicGain, effectsGain, timer, start, index, musicButton, effectsButton;
+  let giftSongActive = false;
 
   function save() {
     try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch {}
@@ -116,7 +117,7 @@ const AchooSound = (() => {
   }
 
   function startMusic() {
-    if (!context || context.state !== 'running' || timer || !preferences.music || document.hidden) return;
+    if (!context || context.state !== 'running' || timer || !preferences.music || document.hidden || giftSongActive) return;
     index = 0;
     start = context.currentTime + .045;
     musicGain.gain.setTargetAtTime(.85, context.currentTime, .025);
@@ -129,6 +130,9 @@ const AchooSound = (() => {
     timer = undefined;
     if (context) musicGain.gain.setTargetAtTime(0, context.currentTime, .018);
   }
+
+  function pauseForGift() { giftSongActive = true; stopMusic(); }
+  function resumeAfterGift() { giftSongActive = false; startMusic(); }
 
   function play(name) {
     if (!preferences.effects && !preferences.music) return;
@@ -189,5 +193,5 @@ const AchooSound = (() => {
     });
   }
 
-  return {connect,play,playCat};
+  return {connect,play,playCat,pauseForGift,resumeAfterGift};
 })();

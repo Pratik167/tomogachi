@@ -369,6 +369,19 @@ button:focus-visible, input:focus-visible {
 }
 .letter-envelope:active { transform: translate(-50%, -47%); }
 .letter-envelope:focus-visible { outline-offset: -2px; }
+.christmas-gift {
+  position: absolute;
+  left: 84%;
+  top: 70%;
+  z-index: 1;
+  width: 46px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+}
+.christmas-gift .letter-badge { top: 0; right: 0; }
+.christmas-gift:focus-visible { outline-offset: -3px; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 2px 8px 8px; }
 .stat { min-width: 0; display: grid; justify-items: center; gap: 2px; font-weight: 750; font-size: clamp(.53rem, 2.04vw, .69rem); }
 .stat canvas { width: clamp(16px, 5vw, 21px); height: auto; image-rendering: pixelated; }
@@ -604,6 +617,95 @@ dialog button { padding: 5px 9px; }
 .letter-copy { color: #493d52; font: 500 1rem/1.7 system-ui, sans-serif; }
 .letter-copy p { margin: 0 0 1em; }
 .letter-copy p:last-child { margin-bottom: 0; }
+.gift-dialog, .christmas-note-dialog {
+  width: min(92vw, 430px);
+  padding: 16px;
+  border-color: #ac5484;
+  background: #ffe4f1;
+  text-align: center;
+}
+.gift-dialog { width: min(84vw, 325px); }
+.gift-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.gift-heading h2 { max-width: 240px; margin: 14px 0 0; color: #8e2859; font-size: clamp(1rem, 4.5vw, 1.3rem); }
+.scroll-button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 74px;
+  min-height: 72px;
+  padding: 5px;
+  border-color: #a65c89;
+  color: #6f2858;
+  background: #fff8e8;
+  font-size: .64rem;
+  line-height: 1.15;
+}
+.scroll-icon {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 24px;
+  border: 2px solid #8b584d;
+  border-radius: 3px;
+  background: repeating-linear-gradient(to bottom, #ffe9b7 0 5px, #bd9981 5px 6px);
+  transform: rotate(-12deg);
+}
+.scroll-icon::before, .scroll-icon::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 30px;
+  height: 5px;
+  border: 2px solid #8b584d;
+  border-radius: 5px;
+  background: #f4c68e;
+}
+.scroll-icon::before { top: -4px; }
+.scroll-icon::after { bottom: -4px; }
+.gift-surprise { position: relative; width: 110px; height: 105px; margin: 10px auto 14px; }
+.gift-surprise::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: 7px;
+  width: 70px;
+  height: 49px;
+  border: 3px solid #9e3358;
+  background: linear-gradient(90deg, #fff1dc 0 42%, #e76d91 42% 58%, #fff1dc 58%);
+  box-shadow: 0 5px #c6d7e7;
+}
+.gift-surprise::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  bottom: 55px;
+  width: 78px;
+  height: 16px;
+  border: 3px solid #9e3358;
+  background: linear-gradient(90deg, #fff1dc 0 44%, #e76d91 44% 56%, #fff1dc 56%);
+  transform: rotate(-14deg);
+}
+.gift-surprise span { position: absolute; left: 44px; top: 0; color: #bb3c74; font-size: 30px; }
+.gift-surprise i { position: absolute; left: 4px; top: 34px; width: 9px; height: 9px; background: #f4cd69; box-shadow: 94px 5px #f4cd69, 18px -18px #f4cd69; transform: rotate(45deg); }
+.gift-close, .song-toggle { min-height: 44px; padding-inline: 18px; border-color: #a65c89; background: #ffc6df; }
+.christmas-note-dialog .letter-heading { text-align: left; }
+.christmas-note-dialog h2 { font-size: 1rem; }
+.christmas-note-paper {
+  max-height: min(53svh, 410px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 15px;
+  border: 2px dashed #d787ac;
+  border-radius: 10px;
+  background: #fff9f6;
+  color: #5d3650;
+  text-align: left;
+  font: 500 1rem/1.65 system-ui, sans-serif;
+}
+.christmas-note-paper p { margin: 0 0 1em; }
+.christmas-note-paper p:last-child { margin-bottom: 0; }
+.song-toggle { margin-top: 12px; }
 
 @media (max-width: 735px) {
   body {
@@ -672,6 +774,7 @@ dialog button { padding: 5px 9px; }
     );
   }
   .room canvas { height: var(--scene-height); object-fit: contain; }
+  .christmas-gift { left: 70%; }
   .stats { padding: 1px 6px 5px; gap: 4px; }
   .stat { font-size: .65rem; line-height: 1.25; }
   .stat canvas { width: 15px; }

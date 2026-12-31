@@ -57,6 +57,9 @@
           </div>
           <div class="room">
             <canvas id="scene" width="116" height="78" role="img" aria-label="Pixel cat on a green LCD screen"></canvas>
+            <button id="openAlbum" class="album-entry" type="button" aria-label="Open photo scrapbook" aria-haspopup="dialog" hidden>
+              <span class="album-entry-art" aria-hidden="true"><i></i></span>
+            </button>
             <button id="openWish" class="wish-card" type="button" aria-label="Open New Year wish" aria-haspopup="dialog" hidden>
               <span class="wish-card-art" aria-hidden="true">♥</span>
               <span id="wishBadge" class="letter-badge" aria-hidden="true">1</span>
@@ -112,6 +115,27 @@
     <button type="submit" autofocus>Keep playing</button>
     <button id="confirmReset" type="button">Start over</button>
   </form>
+</dialog>
+<dialog id="albumDialog" class="album-dialog" aria-labelledby="albumTitle">
+  <div class="album-heading">
+    <h2 id="albumTitle">Our little moments ♡</h2>
+    <button id="closeAlbum" type="button" aria-label="Close photo scrapbook">×</button>
+  </div>
+  <div id="albumPage" class="album-page" aria-label="Scrapbook photos"><div id="albumPrints" class="album-prints"></div></div>
+  <div class="album-navigation" role="group" aria-label="Scrapbook pages">
+    <button id="previousAlbumPage" type="button" aria-label="Previous scrapbook page">‹</button>
+    <span id="albumPageCount" role="status" aria-live="polite"></span>
+    <button id="nextAlbumPage" type="button" aria-label="Next scrapbook page">›</button>
+  </div>
+  <p class="album-hint">Swipe for more · Tap a photo to see it big</p>
+</dialog>
+<dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoTitle">
+  <div class="album-heading">
+    <h2 id="photoTitle">A little moment ♡</h2>
+    <button id="closePhoto" type="button" aria-label="Close enlarged photo">×</button>
+  </div>
+  <img id="largePhoto" alt="" decoding="async">
+  <p id="largePhotoCount"></p>
 </dialog>
 <dialog id="wishDialog" class="wish-dialog" aria-labelledby="wishTitle">
   <div class="letter-heading">
@@ -171,6 +195,7 @@
 <audio id="christmasSong" src="audio/christmas-song.mp3" preload="none"></audio>
 <script src="pixels.js"></script>
 <script src="sound.js"></script>
+<script src="album.js"></script>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -286,6 +311,7 @@ function showGame(returning){
  byId('game').hidden = false;
  byId('panelKeys').hidden = false;
  byId('newGame').hidden = false;
+ byId('openAlbum').hidden = false;
  byId('openWish').hidden = false;
  byId('openLetter').hidden = false;
  byId('openGift').hidden = false;
@@ -317,6 +343,7 @@ function startOver(){
  byId('game').hidden = true;
  byId('panelKeys').hidden = true;
  byId('newGame').hidden = true;
+ byId('openAlbum').hidden = true;
  byId('openWish').hidden = true;
  byId('openLetter').hidden = true;
  byId('openGift').hidden = true;

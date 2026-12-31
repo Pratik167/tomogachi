@@ -14,10 +14,10 @@ const AchooSound = (() => {
     lantern: {path:'audio/lantern-release.mp3',volume:.55}
   };
   const specialPlayers = {};
-  const themePlayer = new window.Audio('audio/twilight-theme.mp3');
+  const themePlayer = new window.Audio('audio/lantern-rite-theme.mp3');
   themePlayer.loop = true;
   themePlayer.preload = 'auto';
-  themePlayer.volume = .45;
+  themePlayer.volume = .12;
   try {
     const saved = JSON.parse(localStorage.getItem(preferenceKey));
     if (typeof saved?.music === 'boolean') preferences.music = saved.music;

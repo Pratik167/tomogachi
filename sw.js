@@ -3,7 +3,7 @@
 // Keep this namespace scoped to the game, including on a shared GitHub Pages origin.
 const scope = self.registration.scope;
 const cachePrefix = `achoo-pocket-cat:${scope}:`;
-const cacheName = `${cachePrefix}v16`;
+const cacheName = `${cachePrefix}v17`;
 const home = new URL('./', scope);
 const gamePage = new URL('index.html', scope);
 // Keep this count in sync with the photo list in album.js when adding memories.
@@ -16,7 +16,7 @@ const files = [
   'album.js',
   'audio/meow.wav',
   'audio/purr.wav',
-  'audio/twilight-theme.mp3',
+  'audio/lantern-rite-theme.mp3',
   'audio/wish-card.mp3',
   'audio/lantern-release.mp3',
   'audio/christmas-song.mp3',

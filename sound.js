@@ -2,31 +2,28 @@
 
 const AchooSound = (() => {
   const preferenceKey = 'achoo-audio-v1';
-  const Audio = window.AudioContext || window.webkitAudioContext;
+  const AudioContextType = window.AudioContext || window.webkitAudioContext;
   const preferences = {music:false, effects:true};
   const catClips = {
     meow: {path:'audio/meow.wav',volume:.55},
     purr: {path:'audio/purr.wav',volume:.45}
   };
   const catPlayers = {};
+  const specialClips = {
+    card: {path:'audio/wish-card.mp3',volume:.55},
+    lantern: {path:'audio/lantern-release.mp3',volume:.55}
+  };
+  const specialPlayers = {};
+  const themePlayer = new window.Audio('audio/twilight-theme.mp3');
+  themePlayer.loop = true;
+  themePlayer.preload = 'auto';
+  themePlayer.volume = .45;
   try {
     const saved = JSON.parse(localStorage.getItem(preferenceKey));
     if (typeof saved?.music === 'boolean') preferences.music = saved.music;
     if (typeof saved?.effects === 'boolean') preferences.effects = saved.effects;
   } catch {}
 
-  // An original eight-bar winter tune with soft chimes and sleigh-bell accents.
-  const melody = [
-    [[79,.5],[79,.5],[81,.5],[79,.5],[76,1],[74,1]],
-    [[76,.5],[79,.5],[81,1],[79,.5],[76,.5],[74,1]],
-    [[72,.5],[74,.5],[76,.5],[79,.5],[81,1],[79,1]],
-    [[77,.5],[76,.5],[74,1],[76,1],[null,1]],
-    [[79,.5],[81,.5],[84,.5],[81,.5],[79,1],[76,1]],
-    [[77,.5],[79,.5],[81,1],[79,.5],[76,.5],[74,1]],
-    [[76,.5],[77,.5],[79,.5],[76,.5],[74,1],[72,1]],
-    [[74,.5],[76,.5],[74,1],[72,1.5],[null,.5]]
-  ];
-  const chords = [[48,55],[55,62],[53,60],[55,62],[57,64],[53,60],[55,62],[48,55]];
   const effects = {
     tap: [[76,0,.06]],
     adopt: [[72,0,.12],[76,.09,.13],[79,.18,.15],[84,.28,.25]],
@@ -34,24 +31,7 @@ const AchooSound = (() => {
     Play: [[72,0,.09],[79,.08,.11],[74,.18,.09],[84,.26,.18]],
     Care: [[69,0,.12],[76,.12,.14],[81,.24,.19]]
   };
-  const beat = 60 / 112;
-  const events = [];
-  melody.forEach((bar, index) => {
-    let position = index * 4;
-    for (const [note, length] of bar) {
-      if (note !== null) events.push({note, position, length, volume:.054, type:'sine'});
-      position += length;
-    }
-    for (let step = 0; step < 4; step++) {
-      events.push({note:chords[index][step % 2], position:index * 4 + step, length:.72, volume:.025, type:'triangle'});
-    }
-    for (let step = 0; step < 8; step++) {
-      events.push({note:step % 2 ? 100 : 96, position:index * 4 + step * .5, length:.11, volume:.009, type:'sine'});
-    }
-  });
-  events.sort((left,right) => left.position - right.position);
-
-  let context, musicGain, effectsGain, timer, start, index, musicButton, effectsButton;
+  let context, effectsGain, musicButton, effectsButton;
   let giftSongActive = false;
 
   function save() {
@@ -66,15 +46,12 @@ const AchooSound = (() => {
   }
 
   function unlock() {
-    if (!Audio) return Promise.resolve(false);
+    if (!AudioContextType) return Promise.resolve(false);
     try {
       if (!context) {
-        context = new Audio();
-        musicGain = context.createGain();
+        context = new AudioContextType();
         effectsGain = context.createGain();
-        musicGain.gain.value = 0;
         effectsGain.gain.value = preferences.effects ? 1 : 0;
-        musicGain.connect(context.destination);
         effectsGain.connect(context.destination);
       }
       return context.state === 'running'
@@ -103,32 +80,13 @@ const AchooSound = (() => {
     };
   }
 
-  function schedule() {
-    while (start + events[index].position * beat < context.currentTime + .16) {
-      const {note, position, length, volume, type} = events[index];
-      const when = start + position * beat;
-      if (when >= context.currentTime) tone(musicGain, note, when, length * beat * .9, volume, type);
-      index++;
-      if (index === events.length) {
-        index = 0;
-        start += 32 * beat;
-      }
-    }
-  }
-
   function startMusic() {
-    if (!context || context.state !== 'running' || timer || !preferences.music || document.hidden || giftSongActive) return;
-    index = 0;
-    start = context.currentTime + .045;
-    musicGain.gain.setTargetAtTime(.85, context.currentTime, .025);
-    schedule();
-    timer = window.setInterval(schedule, 85);
+    if (!preferences.music || document.hidden || giftSongActive || !themePlayer.paused) return;
+    themePlayer.play().catch(() => {});
   }
 
   function stopMusic() {
-    if (timer) window.clearInterval(timer);
-    timer = undefined;
-    if (context) musicGain.gain.setTargetAtTime(0, context.currentTime, .018);
+    themePlayer.pause();
   }
 
   function pauseForGift() { giftSongActive = true; stopMusic(); }
@@ -136,6 +94,7 @@ const AchooSound = (() => {
 
   function play(name) {
     if (!preferences.effects && !preferences.music) return;
+    startMusic();
     unlock().then(ready => {
       if (!ready) return;
       startMusic();
@@ -155,21 +114,25 @@ const AchooSound = (() => {
     player.play().catch(() => {});
   }
 
+  function playSpecial(name) {
+    if (!preferences.effects || !specialClips[name]) return;
+    const {path,volume} = specialClips[name];
+    const player = specialPlayers[name] || (specialPlayers[name] = new window.Audio(path));
+    player.pause();
+    player.currentTime = 0;
+    player.volume = volume;
+    player.play().catch(() => {});
+  }
+
   function connect(music, sfx) {
     musicButton = music;
     effectsButton = sfx;
     controls();
-    if (!Audio) {
-      music.disabled = true;
-      preferences.music = false;
-      controls();
-    }
-
     music.addEventListener('click', () => {
       preferences.music = !preferences.music;
       save();
       controls();
-      if (preferences.music) unlock().then(ready => { if (ready) startMusic(); });
+      if (preferences.music) startMusic();
       else stopMusic();
     });
     sfx.addEventListener('click', () => {
@@ -178,11 +141,11 @@ const AchooSound = (() => {
       save();
       controls();
       if (preferences.effects) play('tap');
-      else Object.values(catPlayers).forEach(player => player.pause());
+      else [...Object.values(catPlayers),...Object.values(specialPlayers)].forEach(player => player.pause());
     });
     function resumeMusic(event) {
       if (preferences.music && !event.target.closest?.('#music')) {
-        unlock().then(ready => { if (ready) startMusic(); });
+        startMusic();
       }
     }
     document.addEventListener('click', resumeMusic);
@@ -193,5 +156,5 @@ const AchooSound = (() => {
     });
   }
 
-  return {connect,play,playCat,pauseForGift,resumeAfterGift};
+  return {connect,play,playCat,playSpecial,pauseForGift,resumeAfterGift};
 })();

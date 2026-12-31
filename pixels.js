@@ -255,24 +255,23 @@ const AchooPixels = (() => {
     block(53,45,3,1); block(57,45,3,1);
   }
 
-  function drawHolidayScarf(ctx, pose, offset) {
+  function drawTwilightBow(ctx, pose, offset) {
     const pixel = (x, y, w, h, color) => rect(ctx, x, y + offset, w, h, color);
-    const cranberry = '#a94970';
-    const pink = '#f4a8cb';
-    const cream = '#fff2dd';
+    const outline = '#554071';
+    const lilac = '#c792db';
+    const pink = '#f5b3dc';
     if (pose === 'napping') {
-      pixel(47,52,10,3,cranberry); pixel(49,52,3,3,cream);
+      pixel(32,58,10,3,outline); pixel(34,58,5,3,lilac);
       return;
     }
     if (pose === 'playing') {
-      pixel(34,48,24,3,cranberry); pixel(37,48,3,3,cream);
-      pixel(50,50,5,8,pink); pixel(50,54,5,2,cream);
+      pixel(38,49,6,5,outline); pixel(39,50,4,3,lilac);
+      pixel(44,50,3,4,pink); pixel(47,49,6,5,outline); pixel(48,50,4,3,lilac);
       return;
     }
-    pixel(43,48,29,4,cranberry);
-    pixel(47,48,4,4,cream); pixel(59,48,4,4,cream);
-    pixel(71,49,6,13,pink); pixel(71,53,6,2,cream);
-    pixel(72,58,4,2,cream);
+    pixel(47,48,7,7,outline); pixel(48,49,5,5,lilac);
+    pixel(54,50,5,5,pink); pixel(59,48,7,7,outline); pixel(60,49,5,5,lilac);
+    pixel(54,55,4,4,outline); pixel(55,55,2,3,pink);
   }
 
   function animate(canvas, readPet) {
@@ -286,20 +285,20 @@ const AchooPixels = (() => {
     for (let y = 2; y < 70; y += 3) {
       for (let x = 2; x < 115; x += 3) pixel(x,y,1,1,'#bac99a');
     }
-    // The little tree and present sit behind the cat without covering controls.
-    pixel(9,16,16,15,'#a8b789'); pixel(11,18,12,11,'#c6d6a4');
-    pixel(16,18,2,11,'#a8b789'); pixel(10,23,14,1,'#a8b789');
-    pixel(7,30,20,2,'#a8b789');
-    pixel(19,58,4,6,'#79654d');
-    pixel(17,37,8,4,'#54785a'); pixel(14,42,14,6,'#54785a');
-    pixel(11,48,20,7,'#456d56'); pixel(8,55,26,6,'#375e4c');
-    pixel(7,61,28,3,'#2d5748');
-    pixel(19,34,3,3,'#fff0aa'); pixel(18,35,5,1,'#fff0aa');
-    pixel(18,44,2,2,'#f1a6c5'); pixel(25,49,2,2,'#fff0aa');
-    pixel(13,54,2,2,'#f1a6c5'); pixel(22,57,2,2,'#fff0aa');
-    pixel(91,55,14,9,'#829d7a'); pixel(93,53,10,11,'#ffebd7');
-    pixel(96,53,3,11,'#af5478'); pixel(93,57,10,2,'#af5478');
-    pixel(94,51,4,2,'#af5478'); pixel(99,51,4,2,'#af5478');
+    // A lantern-lit window replaces the Christmas tree and present.
+    pixel(7,13,33,42,'#75617f'); pixel(10,15,27,37,'#b790b7');
+    pixel(13,17,21,32,'#333775'); pixel(13,37,21,12,'#4b4682');
+    pixel(16,25,2,2,'#ffe4a1'); pixel(29,20,2,2,'#ffd0a0');
+    pixel(20,33,5,7,'#f0a4ab'); pixel(21,32,3,1,'#ffe3b0');
+    pixel(30,28,3,5,'#f7b7a7'); pixel(30,27,3,1,'#ffe3b0');
+    pixel(12,17,2,32,'#dfabd0'); pixel(34,17,2,32,'#dfabd0');
+    pixel(23,16,2,34,'#c99cc6'); pixel(13,34,23,2,'#c99cc6');
+    pixel(6,11,8,33,'#976ca3'); pixel(8,13,6,28,'#e1b1d7');
+    pixel(8,41,7,3,'#976ca3'); pixel(34,11,8,33,'#976ca3');
+    pixel(34,13,6,28,'#e1b1d7'); pixel(34,41,7,3,'#976ca3');
+    pixel(5,52,39,4,'#8f7193'); pixel(7,52,35,2,'#e1bad7');
+    pixel(101,54,5,10,'#819b76'); pixel(99,58,8,2,'#819b76');
+    pixel(102,49,2,7,'#819b76'); pixel(104,46,5,3,'#819b76');
     pixel(0,64,116,2,'#738464');
     for (const x of [10,23,37,88,102]) pixel(x,69,5,1,'#9baa80');
 
@@ -313,7 +312,7 @@ const AchooPixels = (() => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(background, 0, 0);
       drawCat(ctx, coat, blink, active, offset, pose);
-      drawHolidayScarf(ctx, pose, pose === 'napping' ? 0 : offset);
+      drawTwilightBow(ctx, pose, pose === 'napping' ? 0 : offset);
       if (active) {
         const rise = reduced.matches ? 0 : Math.floor((1250 - (effectUntil - now)) / 130);
         stamp(ctx, glyphs[effect === '♥' ? 'heart' : 'sparkle'], 78, 23 - rise, ink);

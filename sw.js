@@ -3,11 +3,11 @@
 // Keep this namespace scoped to the game, including on a shared GitHub Pages origin.
 const scope = self.registration.scope;
 const cachePrefix = `achoo-pocket-cat:${scope}:`;
-const cacheName = `${cachePrefix}v15`;
+const cacheName = `${cachePrefix}v16`;
 const home = new URL('./', scope);
 const gamePage = new URL('index.html', scope);
 // Keep this count in sync with the photo list in album.js when adding memories.
-const albumPhotoCount = 14;
+const albumPhotoCount = 15;
 const files = [
   'index.html',
   'achoo.css',

@@ -16,7 +16,8 @@ const AchooAlbum = (() => {
     {src:'photos/11.webp', description:'A room with bouquets'},
     {src:'photos/12.webp', description:'A smiling selfie together'},
     {src:'photos/13.webp', description:'A smiling outdoor portrait'},
-    {src:'photos/14.webp', description:'Family portrait'}
+    {src:'photos/14.webp', description:'Family portrait'},
+    {src:'photos/15.webp', description:'A smiling selfie together at night'}
   ];
   const pageSize = 3;
   const pageCount = Math.ceil(photos.length / pageSize);
@@ -27,17 +28,27 @@ const AchooAlbum = (() => {
   const previous = document.getElementById('previousAlbumPage');
   const next = document.getElementById('nextAlbumPage');
   const openedKey = 'achoo-photo-album-opened-v1';
+  const seenCountKey = 'achoo-photo-album-seen-count-v1';
   const entry = document.getElementById('openAlbum');
   const badge = document.getElementById('albumBadge');
-  let opened = false;
-  try { opened = localStorage.getItem(openedKey) === 'true'; } catch {}
+  let lastSeenCount = 0;
+  try {
+    const savedCount = localStorage.getItem(seenCountKey);
+    if (savedCount !== null) {
+      const count = Number(savedCount);
+      if (Number.isInteger(count) && count >= 0) lastSeenCount = count;
+    } else if (localStorage.getItem(openedKey) === 'true') {
+      lastSeenCount = 14; // The previous album had 14 photos.
+    }
+  } catch {}
   let pageIndex = 0;
   let touchStart = null;
   let suppressClickUntil = 0;
 
   function renderBadge() {
-    badge.hidden = opened;
-    entry.setAttribute('aria-label', opened ? 'Open photo scrapbook' : 'Open new photo scrapbook');
+    const hasNewPhotos = lastSeenCount < photos.length;
+    badge.hidden = !hasNewPhotos;
+    entry.setAttribute('aria-label', hasNewPhotos ? 'Open new photo scrapbook' : 'Open photo scrapbook');
   }
   renderBadge();
 
@@ -92,8 +103,11 @@ const AchooAlbum = (() => {
   }
 
   entry.addEventListener('click',() => {
-    opened = true;
-    try { localStorage.setItem(openedKey,'true'); } catch {}
+    lastSeenCount = photos.length;
+    try {
+      localStorage.setItem(seenCountKey,String(lastSeenCount));
+      localStorage.removeItem(openedKey);
+    } catch {}
     renderBadge();
     renderPage();
     album.showModal();

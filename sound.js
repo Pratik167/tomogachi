@@ -31,7 +31,7 @@ const AchooSound = (() => {
     Play: [[72,0,.09],[79,.08,.11],[74,.18,.09],[84,.26,.18]],
     Care: [[69,0,.12],[76,.12,.14],[81,.24,.19]]
   };
-  let context, effectsGain, musicButton, effectsButton;
+  let context, effectsGain, musicButton, effectsButton, pageTurnSource;
   let giftSongActive = false;
 
   function save() {
@@ -104,6 +104,46 @@ const AchooSound = (() => {
     });
   }
 
+  function playPageTurn() {
+    if (!preferences.effects) return;
+    unlock().then(ready => {
+      if (!ready || !preferences.effects) return;
+      if (pageTurnSource) {
+        try { pageTurnSource.stop(); } catch {}
+      }
+      const duration = .34;
+      const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      const source = context.createBufferSource();
+      const filter = context.createBiquadFilter();
+      const envelope = context.createGain();
+      const when = context.currentTime + .005;
+      source.buffer = buffer;
+      filter.type = 'bandpass';
+      filter.Q.value = .45;
+      filter.frequency.setValueAtTime(1900, when);
+      filter.frequency.exponentialRampToValueAtTime(700, when + duration);
+      envelope.gain.setValueAtTime(.0001, when);
+      envelope.gain.linearRampToValueAtTime(.045, when + .045);
+      envelope.gain.linearRampToValueAtTime(.014, when + .105);
+      envelope.gain.linearRampToValueAtTime(.065, when + .17);
+      envelope.gain.exponentialRampToValueAtTime(.0001, when + duration);
+      source.connect(filter);
+      filter.connect(envelope);
+      envelope.connect(effectsGain);
+      pageTurnSource = source;
+      source.start(when);
+      source.stop(when + duration);
+      source.onended = () => {
+        if (pageTurnSource === source) pageTurnSource = null;
+        source.disconnect();
+        filter.disconnect();
+        envelope.disconnect();
+      };
+    });
+  }
+
   function playCat(name) {
     if (!preferences.effects || !catClips[name]) return;
     const {path,volume} = catClips[name];
@@ -156,5 +196,5 @@ const AchooSound = (() => {
     });
   }
 
-  return {connect,play,playCat,playSpecial,pauseForGift,resumeAfterGift};
+  return {connect,play,playPageTurn,playCat,playSpecial,pauseForGift,resumeAfterGift};
 })();

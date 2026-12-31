@@ -26,9 +26,20 @@ const AchooAlbum = (() => {
   const prints = document.getElementById('albumPrints');
   const previous = document.getElementById('previousAlbumPage');
   const next = document.getElementById('nextAlbumPage');
+  const openedKey = 'achoo-photo-album-opened-v1';
+  const entry = document.getElementById('openAlbum');
+  const badge = document.getElementById('albumBadge');
+  let opened = false;
+  try { opened = localStorage.getItem(openedKey) === 'true'; } catch {}
   let pageIndex = 0;
   let touchStart = null;
   let suppressClickUntil = 0;
+
+  function renderBadge() {
+    badge.hidden = opened;
+    entry.setAttribute('aria-label', opened ? 'Open photo scrapbook' : 'Open new photo scrapbook');
+  }
+  renderBadge();
 
   function openPhoto(photo, index) {
     const image = document.getElementById('largePhoto');
@@ -77,10 +88,13 @@ const AchooAlbum = (() => {
     if (target < 0 || target >= pageCount) return;
     pageIndex = target;
     renderPage(direction);
-    AchooSound.play('tap');
+    AchooSound.playPageTurn();
   }
 
-  document.getElementById('openAlbum').addEventListener('click',() => {
+  entry.addEventListener('click',() => {
+    opened = true;
+    try { localStorage.setItem(openedKey,'true'); } catch {}
+    renderBadge();
     renderPage();
     album.showModal();
     document.getElementById('closeAlbum').focus({preventScroll:true});

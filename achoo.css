@@ -104,8 +104,24 @@ body::after {
     repeating-linear-gradient(0deg, #4a3a79 0 5px, #9a68ad 5px 7px, #4a3a79 7px 13px);
 }
 @keyframes lantern-drift { to { translate: 0 -8px; } }
-@keyframes wish-float { to { transform: translate(-50%, -65vh) scale(.35); opacity: 0; } }
-.sky-lantern.released-lantern { position: fixed; z-index: 20; bottom: 14%; top: auto; left: 50%; pointer-events: none; animation: wish-float 4s ease-in forwards; }
+@keyframes wish-float {
+  0% { transform: translate(-50%, -50%) scale(.8); opacity: 0; }
+  12% { opacity: 1; }
+  35% { transform: translate(calc(-50% + 9px), calc(-50% - 15vh)) scale(1.08); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translate(calc(-50% - 12px), calc(-50% - 72vh)) scale(.55); opacity: 0; }
+}
+.sky-lantern.released-lantern {
+  position: fixed;
+  z-index: 100;
+  width: 43px;
+  height: 60px;
+  right: auto;
+  bottom: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px #ffdfa1) drop-shadow(0 0 8px #ff9ec5);
+  animation: wish-float 4.2s ease-out forwards;
+}
 
 button, input { font: inherit; }
 button { cursor: pointer; }
@@ -801,7 +817,7 @@ dialog button { padding: 5px 9px; }
 
 @media (prefers-reduced-motion: reduce) {
   .sky-lantern { animation: none; }
-  .released-lantern { animation-duration: .01ms; }
+  .sky-lantern.released-lantern { animation-duration: .6s; }
 }
 
 @media (max-width: 365px) {

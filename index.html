@@ -444,11 +444,14 @@ byId('openWish').addEventListener('click',() => {
 byId('closeWish').addEventListener('click',() => byId('wishDialog').close());
 byId('releaseLantern').addEventListener('click',() => {
  AchooSound.playSpecial('lantern');
+ const card = byId('openWish').getBoundingClientRect();
  byId('wishDialog').close();
  const lantern = document.createElement('i');
  lantern.className = 'sky-lantern released-lantern';
  lantern.setAttribute('aria-hidden','true');
- document.querySelector('.sky').append(lantern);
+ lantern.style.left = card.left + card.width / 2 + 'px';
+ lantern.style.top = card.top + card.height / 2 + 'px';
+ document.body.append(lantern);
  lantern.addEventListener('animationend',() => lantern.remove(),{once:true});
  showReaction('sent a wish into the sky.');
 });
